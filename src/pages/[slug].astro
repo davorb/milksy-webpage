@@ -9,11 +9,11 @@ interface Props { page: Landing }
 const { page } = Astro.props;
 ---
 <Layout title={page.title} description={page.description} faqs={page.faqs}>
- <section class="landing-hero"><div class="wrap split"><div><p class="eyebrow">{page.eyebrow}</p><h1>{page.heading}</h1><p class="lead">{page.intro}</p><StoreLink badge/></div><AppScreenshot screen={page.screen} alt={page.alt} eager/></div></section>
+ <section class="landing-hero"><div class="wrap split"><div><p class="eyebrow">{page.eyebrow}</p><h1>{page.heading}</h1><p class="lead">{page.intro}</p><StoreLink badge/></div>{page.extraScreens ? <div class="screenshot-stage watch-stage"><AppScreenshot screen={page.screen} alt={page.alt} eager/>{page.extraScreens.map(extra => <AppScreenshot screen={extra.screen} alt={extra.alt}/>)}</div> : <AppScreenshot screen={page.screen} alt={page.alt} eager/>}</div></section>
  <div class="article-body">{page.sections.map(section => <section><h2>{section.heading}</h2>{section.paragraphs.map(text => <p>{text}</p>)}{section.steps && <ol>{section.steps.map(step => <li>{step}</li>)}</ol>}</section>)}
  <section><h2>Useful questions</h2><FAQ items={page.faqs}/></section>
  <aside class="related" aria-label="Related features"><h2>More of the everyday picture</h2><ul>{page.related.map(slug => { const related = landings.find(item => item.slug === slug)!; return <li><a href={`/${slug}/`}>{related.title.split(' – ')[0]}</a></li>; })}</ul></aside>
  <p>Still choosing? <a href="/compare/">Compare Milksy with other baby tracking apps</a>.</p>
- <section><h2>A little less to remember.</h2><p>Try Milksy on iPhone or iPad. Check the App Store for current compatibility and availability.</p><StoreLink label="Download on the App Store"/></section>
+ <section><h2>A little less to remember.</h2><p>Try Milksy on iPhone, iPad or Apple Watch. Check the App Store for current compatibility and availability.</p><StoreLink label="Download on the App Store"/></section>
  </div>
 </Layout>

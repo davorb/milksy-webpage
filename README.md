@@ -25,6 +25,9 @@ Upload `dist/` to a static host. Configure the host to serve directory indexes a
 - `/bottle-feeding-tracker/`
 - `/diaper-tracker/`
 - `/baby-tracker-for-couples/`
+- `/baby-sleep-tracker/`
+- `/tummy-time-tracker/`
+- `/apple-watch-baby-tracker/`
 - `/about/`
 - `/privacy/`
 - `/blog/`
@@ -51,15 +54,21 @@ The filename becomes `/blog/filename/`. Nested filenames are supported. Draft an
 
 Tokens translated from `Milksy/Milksy/Design.swift`: feeding blue `#1f61d1`, nursing lilac `#8c4db8`, canvas `#f2f7ff`, 24px glass corners, native system typography. Website text uses dark ink and solid backgrounds where readability matters. No fake device shells or generated app UI.
 
-Original app icon and English screenshots copied from the sibling Milksy repository. Source files remain in `src/assets/`; Astro generates responsive AVIF/WebP screenshots with PNG fallbacks at build time. Hero images are eager, other screenshots lazy. Icon/social exports can be regenerated with `node scripts/prepare-assets.mjs`. The social card contains the confirmed domain; update its text if changing domain.
+Original app icon and raw simulator captures come from the sibling Milksy repository. Source files remain in `src/assets/` (`screenshots/<locale>/`); Astro generates responsive AVIF/WebP screenshots with PNG fallbacks at build time. Hero images are eager, other screenshots lazy. Icon/social exports can be regenerated with `node scripts/prepare-assets.mjs`. The social card contains the confirmed domain; update its text if changing domain.
 
-Feature copy checked against `ContentView.swift`, `FeedLogger.swift`, `FamilyView.swift`, `SyncRegistry.swift`, `MilksyStore.swift`, and `AppStoreListing/en/description.txt`. The current registry includes diaper sharing, which supersedes older local-only implementation notes. Public sharing copy describes the implementation; this website work does not certify two-device Production sync.
+Feature copy was rechecked on 27 November 2026 against the app’s `README.md`, `AGENTS.md`, `SleepPredictionCard.swift`, `DiaperRhythm.swift`, `FeedingReminders.swift`, `SettingsView.swift`, `WatchApp/`, `Milestones.swift` and `AppStoreListing/en/`. It covers what was added after the first version of this site: iOS 18 support, the Apple Watch app, next-sleep estimates, Diaper Rhythm, Milksy Rewind, milestones and tummy time. Tummy time was uncommitted work in the app repository at that time: confirm it has shipped before deploying the pages that describe it. The current registry includes diaper sharing, which supersedes older local-only implementation notes. Public sharing copy describes the implementation; this website work does not certify two-device Production sync.
 
-App Store listing inspected 3 October 2026: iOS/iPadOS 26.5 minimum. The privacy page links the policy already published at https://appland.info/app/33309/privacy-policy rather than inventing legal terms. That policy has generic collection/retention clauses while the listing states Data Not Collected; the owner should reconcile the published policy with the app’s actual practices separately. No policy terms were changed.
+The site states iOS/iPadOS 18 and watchOS 11 minimums, taken from the Xcode project’s deployment targets on 27 November 2026 (the live App Store listing was last inspected on 3 October 2026, when it said 26.5). The privacy page links the policy already published at https://appland.info/app/33309/privacy-policy rather than inventing legal terms. That policy has generic collection/retention clauses while the listing states Data Not Collected; the owner should reconcile the published policy with the app’s actual practices separately. No policy terms were changed.
 
 Apple’s official badge is stored locally, unmodified, at `public/app-store-badge.svg`. Badge artwork source: https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us?releaseDate=1464739200. Guidelines: https://developer.apple.com/app-store/marketing/guidelines/.
 
 Astro content collection reference: https://docs.astro.build/en/guides/content-collections/.
+
+## Screenshots
+
+`npm run sync:screenshots -- [source-directory] [--dry-run]` copies raw captures into `src/assets/screenshots/<locale>/`. The source uses the app pipeline’s layout (`iphone/` and `watch/` for English, `<locale>/iphone/` and `<locale>/watch/` otherwise) and defaults to `../Milksy/AppStoreScreenshots/source`. The mapping from website name to app screenshot scene is at the top of `scripts/sync-screenshots.mjs`.
+
+The site needs scenes that the app’s `generate.sh` does not capture by default (`today`, `rewind-feeding`, `tummy-time-running`), so capture them with the app’s `AppStoreScreenshots/scripts/capture.sh` and `capture-watch.sh` into a directory of that layout. The current set was captured on 27 November 2026 on iPhone 17 Pro Max (iOS 26.5) and Apple Watch Series 12 (46mm) with the app’s demo data. The app’s `timeline` scene scrolls to offset 510, which no longer reaches the day log now that Today has more cards; the `timeline` captures here were taken at offset 1300 from a temporary copy of the app.
 
 ## Search discovery
 
@@ -69,15 +78,15 @@ Unique titles/descriptions, canonical URLs, Open Graph and X cards, a 1200×630 
 
 ## Localized homepages
 
-The homepage supports the same 12 languages as the current Milksy app: English, Swedish, German, Spanish, French, Italian, Dutch, Japanese, Brazilian Portuguese, Bosnian, Croatian, and Serbian in Latin script. English remains at `/`. Other homepages use `/sv/`, `/de/`, `/es/`, `/fr/`, `/it/`, `/nl/`, `/ja/`, `/pt-BR/`, `/bs/`, `/hr/`, and `/sr-Latn/`.
+The homepage is available in the app's 10 languages: English, Swedish, German, Spanish, French, Italian, Dutch, Japanese, Brazilian Portuguese and Croatian. The Bosnian and Serbian homepages were removed in November 2026 after the app dropped those languages; `/bs/` and `/sr-Latn/` no longer exist. English remains at `/`. Other homepages use `/sv/`, `/de/`, `/es/`, `/fr/`, `/it/`, `/nl/`, `/ja/`, `/pt-BR/` and `/hr/`.
 
-`src/components/HomePage.astro` renders every homepage from complete, typed JSON dictionaries in `src/data/locales/`. `src/data/localization.ts` defines the supported locales, native language names, home URLs, Open Graph locale identifiers, badge paths and FAQ mapping. The shared layout localizes navigation, footer, accessible labels. Each homepage has translated titles, descriptions, image descriptions, FAQs and structured data. Translation text was checked for consistency with the existing feature claims; independent native-speaker review has not been performed. The homepage screenshots use the matching generated iOS captures for Swedish, German, Spanish, French, Italian, Dutch, Japanese, Brazilian Portuguese and Croatian. Per the owner’s preference, Bosnian and Serbian Latin use the Croatian captures. The shared social-card artwork remains English.
+`src/components/HomePage.astro` renders every homepage from complete, typed JSON dictionaries in `src/data/locales/`. `src/data/localization.ts` defines the supported locales, native language names, home URLs, Open Graph locale identifiers, badge paths and FAQ mapping. The shared layout localizes navigation, footer, accessible labels. Each homepage has translated titles, descriptions, image descriptions, FAQs and structured data. Translation text was checked for consistency with the existing feature claims; independent native-speaker review has not been performed. The homepage screenshots (Today, day log, Trends, sleep, Rewind and two Apple Watch screens) use the matching simulator captures for Swedish, German, Spanish, French, Italian, Dutch, Japanese, Brazilian Portuguese and Croatian. The shared social-card artwork remains English.
 
 Feature pages, comparisons, articles, About and Privacy remain English. Links to these pages on translated homepages include a translated “in English” note. The language switcher appears throughout the site and links to each language’s homepage; it does not imply that the current feature or comparison page has a translation. It uses a native HTML disclosure and ordinary links, with no JavaScript or automatic redirects.
 
 Every homepage has its own canonical URL and the complete reciprocal `hreflang` set, including itself and an English `x-default`. The sitemap lists all localized homepages and includes the same alternate-language relationships. Untranslated pages have no alternate-page declarations. Original English routes and the GitHub Pages deployment path are preserved.
 
-Apple’s unmodified localized App Store badges are stored in `public/badges/`. Their source is `https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/LOCALE?releaseDate=1464739200`, using `sv-se`, `de-de`, `es-es`, `fr-fr`, `it-it`, `nl-nl`, `ja-jp`, `pt-br` and `hr-hr`. Apple does not list Bosnian or Serbian Latin badge artwork, so these pages retain the official English graphic with translated alternative text and accessible link labels. Do not edit Apple’s artwork to translate it. Source and usage rules: https://developer.apple.com/app-store/marketing/guidelines/.
+Apple’s unmodified localized App Store badges are stored in `public/badges/`. Their source is `https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/LOCALE?releaseDate=1464739200`, using `sv-se`, `de-de`, `es-es`, `fr-fr`, `it-it`, `nl-nl`, `ja-jp`, `pt-br` and `hr-hr`. Do not edit Apple’s artwork to translate it. Source and usage rules: https://developer.apple.com/app-store/marketing/guidelines/.
 
 To update copy, edit the corresponding JSON dictionary. Keep all keys present, including accessible labels and FAQ answers. English homepage line breaks are represented by `\n` in heading strings. To add a language, add a complete dictionary, import it into the typed registry, add its native name and Open Graph locale identifier, and provide an official badge or document its fallback. Routing, alternate links and sitemap entries derive from the registry. Before expanding supported languages, compare the registry with the app’s current string catalog and Xcode `knownRegions`.
 
@@ -154,4 +163,4 @@ For another checkout, use `npm run sync:screenshots -- /absolute/path/to/AppStor
 
 To regenerate captures first, run `MILKSY_LOCALES="en sv de es fr it nl ja pt-BR hr" bash AppStoreScreenshots/scripts/generate.sh` from the Milksy project root, then run the website sync command. Generation requires Xcode, the configured simulators and the screenshot pipeline's Python dependencies; see the iOS project's `AppStoreScreenshots/USAGE.md`.
 
-`AppScreenshot.astro` selects these assets using the homepage locale and produces responsive AVIF/WebP images with PNG fallbacks through Astro's image pipeline. Missing mapped captures fail the build. The screenshot language map is `screenshotLocales` in `src/data/localization.ts`; Bosnian and Serbian Latin intentionally map to Croatian. If dedicated captures become available, update that mapping and their captions along with importing the images.
+`AppScreenshot.astro` selects these assets using the homepage locale and produces responsive AVIF/WebP images with PNG fallbacks through Astro's image pipeline. Missing mapped captures fail the build. The screenshot language map is `screenshotLocales` in `src/data/localization.ts`.

@@ -3,6 +3,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
+// Copies raw simulator captures from the Milksy app repository into src/assets/screenshots/<locale>/.
+// The source uses the app pipeline's layout: English in <source>/iphone and <source>/watch, other
+// languages in <source>/<locale>/iphone and <source>/<locale>/watch. See README "Screenshots".
 const root = fileURLToPath(new URL('../', import.meta.url));
 const args = process.argv.slice(2);
 const dryRun = args.includes('--dry-run');
@@ -11,17 +14,23 @@ if (sources.length > 1 || sources.some(arg => arg.startsWith('--'))) {
  throw new Error('Usage: npm run sync:screenshots -- [source-directory] [--dry-run]');
 }
 const source = sources.length ? path.resolve(sources[0]) : path.resolve(root, '../Milksy/AppStoreScreenshots/source');
-const screens = ['today', 'timeline', 'trends'];
-const englishScreens = [...screens, 'breast', 'bottle', 'diapers'];
-const locales = (await fs.readdir(path.join(root, 'src/data/locales')))
- .filter(file => file.endsWith('.json') && file !== 'en.json')
- .map(file => file.replace(/\.json$/, '')).sort();
+// Website name -> capture (device folder / app screenshot scene).
+const screens = {
+ today: 'iphone/today', timeline: 'iphone/timeline', trends: 'iphone/trends', sleep: 'iphone/sleep-trends',
+ rewind: 'iphone/rewind-feeding', 'watch-home': 'watch/home', 'watch-sleeping': 'watch/sleeping',
+};
+const englishOnly = {
+ breast: 'iphone/breast', bottle: 'iphone/bottle', diapers: 'iphone/diapers', milestones: 'iphone/milestones',
+ tummy: 'iphone/tummy-time-running', 'watch-nursing': 'watch/nursing',
+};
+const locales = (await fs.readdir(path.join(root, 'src/assets/screenshots'), { withFileTypes: true }))
+ .filter(entry => entry.isDirectory() && entry.name !== 'en').map(entry => entry.name).sort();
 const missing = [], plan = [];
 
-async function prepare(locale, names, directory, target) {
- for (const screen of names) {
-  const from = path.join(directory, `${screen}.png`);
-  const to = path.join(target, `${screen}.png`);
+async function prepare(locale, names, directory) {
+ for (const [screen, capture] of Object.entries(names)) {
+  const from = path.join(directory, `${capture}.png`);
+  const to = path.join(root, 'src/assets/screenshots', locale, `${screen}.png`);
   const bytes = await fs.readFile(from);
   const metadata = await sharp(bytes).metadata();
   if (metadata.format !== 'png' || !metadata.width || !metadata.height) {
@@ -35,16 +44,16 @@ async function prepare(locale, names, directory, target) {
 }
 
 // Validate every set before writing any assets. English is always required.
-await prepare('en', englishScreens, path.join(source, 'iphone'), path.join(root, 'src/assets'));
+await prepare('en', { ...screens, ...englishOnly }, source);
 for (const locale of locales) {
- const directory = path.join(source, locale, 'iphone');
- try { await fs.access(directory); }
+ const directory = path.join(source, locale);
+ try { await fs.access(path.join(directory, 'iphone')); }
  catch (error) {
   if (error.code !== 'ENOENT') throw error;
   missing.push(locale);
   continue;
  }
- await prepare(locale, screens, directory, path.join(root, 'src/assets/screenshots', locale));
+ await prepare(locale, screens, directory);
 }
 const changed = plan.filter(item => item.changed);
 console.log(`Source: ${source}`);

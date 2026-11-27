@@ -30,3 +30,9 @@ html[lang="ja"] h1,html[lang="ja"] h2,html[lang="ja"] h3{letter-spacing:0;line-h
 @media(max-width:680px){.site-header nav{gap:12px 22px}.site-footer nav{justify-content:flex-start}.language-bar{padding-bottom:5px}html:not([lang="en"]) .hero h1{font-size:clamp(36px,9.5vw,56px)}}
 
 .page-breadcrumb{padding-block:16px 0}.page-breadcrumb ol{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}.page-breadcrumb li+li::before{content:"/";margin-right:8px;color:var(--muted)}
+
+/* Eight feature cards, sleep/Apple Watch/Rewind sections */
+.feature-grid{grid-template-columns:repeat(4,1fr)}.feature-card,.feature-card:nth-child(n+4){grid-column:auto;padding:24px}.feature-card h3{font-size:21px}.sleep .icon-tile{background:#eeecfb;color:#5b4bc4}.tummy .icon-tile{background:#fcebef;color:#b8324f}
+.watch-screen{width:190px;border-radius:36px;border:0;background:#000;box-shadow:0 22px 60px #233a6b30}.screenshot-stage .watch-screen,.landing-hero .watch-screen{width:190px}.watch-stage{gap:20px;align-items:center;padding-inline:0}.landing-hero .watch-stage{background:none;flex-wrap:wrap}.landing-hero .watch-stage .watch-screen{margin:0}
+@media(max-width:900px){.feature-grid{grid-template-columns:1fr 1fr}.screenshot-stage .watch-screen,.landing-hero .watch-screen{width:160px}.watch-stage{gap:14px}}
+@media(max-width:680px){.feature-grid{grid-template-columns:1fr}.screenshot-stage .watch-screen,.landing-hero .watch-screen{width:140px;border-radius:27px}.watch-stage{gap:12px;justify-content:center}}

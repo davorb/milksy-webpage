@@ -2,21 +2,17 @@
 import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { screenshotLocales, type Locale } from '../data/localization';
-import today from '../assets/today.png';
-import timeline from '../assets/timeline.png';
-import trends from '../assets/trends.png';
-import breast from '../assets/breast.png';
-import bottle from '../assets/bottle.png';
-import diapers from '../assets/diapers.png';
-const images = { today, timeline, trends, breast, bottle, diapers };
-const localizedImages = import.meta.glob<ImageMetadata>('../assets/screenshots/*/*.png', { eager: true, import: 'default' });
-interface Props { screen: keyof typeof images; alt: string; eager?: boolean; class?: string; locale?: Locale }
+// Raw simulator captures, one folder per language. English also holds the screens only used on English pages.
+const captures = import.meta.glob<ImageMetadata>('../assets/screenshots/*/*.png', { eager: true, import: 'default' });
+export type Screen = 'today' | 'timeline' | 'trends' | 'sleep' | 'rewind' | 'tummy' | 'breast' | 'bottle' | 'diapers' | 'milestones' | 'watch-home' | 'watch-nursing' | 'watch-sleeping';
+interface Props { screen: Screen; alt: string; eager?: boolean; class?: string; locale?: Locale }
 const { screen, alt, eager = false, class: className, locale = 'en' } = Astro.props;
 const imageLocale = screenshotLocales[locale];
-const image = imageLocale === 'en' ? images[screen] : localizedImages[`../assets/screenshots/${imageLocale}/${screen}.png`];
+const image = captures[`../assets/screenshots/${imageLocale}/${screen}.png`];
 if (!image) throw new Error(`Missing ${imageLocale} screenshot: ${screen}`);
-const sizes = className === "secondary-screen" ? "(max-width:680px) 193px, (max-width:900px) 190px, 228px" : className === "primary-screen" ? "(max-width:680px) 235px, (max-width:900px) 220px, 263px" : "(max-width:680px) 245px, 275px";
+const watch = screen.startsWith('watch-');
+const sizes = watch ? "(max-width:680px) 140px, 190px" : className === "secondary-screen" ? "(max-width:680px) 193px, (max-width:900px) 190px, 228px" : className === "primary-screen" ? "(max-width:680px) 235px, (max-width:900px) 220px, 263px" : "(max-width:680px) 245px, 275px";
 ---
-<div class:list={['app-screen', className]} data-screen={screen} data-screen-locale={imageLocale}>
- <Picture src={image} formats={['avif','webp']} width={660} widths={[320,480,660]} sizes={sizes} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />
+<div class:list={['app-screen', className, { 'watch-screen': watch }]} data-screen={screen} data-screen-locale={imageLocale}>
+ <Picture src={image} formats={['avif','webp']} width={watch ? 416 : 660} widths={watch ? [208, 416] : [320,480,660]} sizes={sizes} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />
 </div>
