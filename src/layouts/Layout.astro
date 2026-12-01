@@ -22,7 +22,7 @@ const schema = [
  ...(breadcrumbs.length ? [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: breadcrumbs.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.name, item: new URL(item.path, origin).href })) }] : []),
  ...structuredData,
  { '@context': 'https://schema.org', '@type': 'WebSite', '@id': new URL(`${homePath(locale)}#website`, origin).href, name: 'Milksy', url: new URL(homePath(locale), origin).href, description: copy.description, inLanguage: locale },
- ...(home ? [{ '@context': 'https://schema.org', '@type': ['MobileApplication', 'SoftwareApplication'], '@id': new URL('/#app', origin).href, name: 'Milksy', description, inLanguage: locale, operatingSystem: 'iOS 18 or later; iPadOS 18 or later; watchOS 11 or later', applicationCategory: 'LifestyleApplication', url: canonical, installUrl: APP_STORE, downloadUrl: APP_STORE, image: new URL('/app-icon.png', origin).href, sameAs: [APP_STORE] }] : []),
+ ...(home ? [{ '@context': 'https://schema.org', '@type': ['MobileApplication', 'SoftwareApplication'], '@id': new URL('/#app', origin).href, name: 'Milksy', description, inLanguage: locale, operatingSystem: 'iOS 18 or later; iPadOS 18 or later; watchOS 11 or later', applicationCategory: 'LifestyleApplication', url: canonical, installUrl: APP_STORE, downloadUrl: APP_STORE, offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: APP_STORE }, image: new URL('/app-icon.png', origin).href, sameAs: [APP_STORE] }] : []),
  ...(faqs.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: locale, mainEntity: faqs.map(faq => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })) }] : []),
  ...(article ? [{ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: article.title, description, author, datePublished: article.date.toISOString(), mainEntityOfPage: canonical, image: new URL('/social-card.jpg', origin).href, publisher: { '@type': 'Organization', name: 'Milksy', url: origin.href } }] : []),
 ];
@@ -34,7 +34,7 @@ const schema = [
  <title>{title}</title><meta name="description" content={description}/><link rel="canonical" href={canonical}/>
  {home && locales.map(language => <link rel="alternate" hreflang={language} href={new URL(homePath(language), origin).href}/>)}
  {home && <link rel="alternate" hreflang="x-default" href={origin.href}/>}
- <meta name="robots" content="index, follow"/>
+ <meta name="robots" content="index, follow"/><meta name="msvalidate.01" content="9091A77633B92E66C3BB656B4DD60F71"/>
  <meta property="og:type" content={article ? 'article' : 'website'}/><meta property="og:site_name" content="Milksy"/>
  <meta property="og:locale" content={socialLocales[locale]}/>
  {home && locales.filter(language => language !== locale).map(language => <meta property="og:locale:alternate" content={socialLocales[language]}/>)}

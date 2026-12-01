@@ -118,7 +118,7 @@ for(const entry of sitemap.matchAll(/<url>(.*?)<\/url>/gs)){
 }
 assert.equal(urls.length,files.length-1,'Sitemap should include all pages except 404');
 for(const url of urls){assert(url.startsWith(origin+'/'));const target=path.join('dist',new URL(url).pathname,'index.html');assert(fs.existsSync(target),`Sitemap route missing: ${url}`);}
-const robots=fs.readFileSync('dist/robots.txt','utf8');assert(robots.includes('User-agent: OAI-SearchBot\nAllow: /'));assert(robots.includes('User-agent: *\nAllow: /'));assert(robots.includes(`Sitemap: ${origin}/sitemap.xml`));
+const robots=fs.readFileSync('dist/robots.txt','utf8');assert(robots.includes('User-agent: OAI-SearchBot\nAllow: /'));assert(robots.includes('User-agent: *\nAllow: /'));assert(!/Disallow: \/\s*$/m.test(robots),'robots.txt blocks a crawler');const llms=fs.readFileSync('dist/llms.txt','utf8');assert(llms.startsWith('# Milksy\n'));for(const link of llms.matchAll(/\]\((https:\/\/milksy\.app\/[^)]*)\)/g)){const path=new URL(link[1]).pathname;assert(fs.existsSync(`dist${path}index.html`),`llms.txt links to missing page ${path}`);}assert(robots.includes(`Sitemap: ${origin}/sitemap.xml`));
 assert(fs.readFileSync('dist/rss.xml','utf8').includes('<rss'));
 assert(fs.readdirSync('dist',{recursive:true}).some(file=>file.endsWith('.js')), 'Analytics bundles missing');
 console.log(`Verified ${files.length} HTML pages, ${urls.length} sitemap URLs, ${appLinks} App Store links, unique metadata, JSON-LD, internal links, draft exclusion and analytics entry scripts.`);
