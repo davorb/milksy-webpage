@@ -68,7 +68,11 @@ Astro content collection reference: https://docs.astro.build/en/guides/content-c
 
 `npm run sync:screenshots -- [source-directory] [--dry-run]` copies raw captures into `src/assets/screenshots/<locale>/`. The source uses the app pipeline’s layout (`iphone/` and `watch/` for English, `<locale>/iphone/` and `<locale>/watch/` otherwise) and defaults to `../Milksy/AppStoreScreenshots/source`. The mapping from website name to app screenshot scene is at the top of `scripts/sync-screenshots.mjs`.
 
-The site needs scenes that the app’s `generate.sh` does not capture by default (`today`, `rewind-feeding`, `tummy-time-running`), so capture them with the app’s `AppStoreScreenshots/scripts/capture.sh` and `capture-watch.sh` into a directory of that layout. The current set was captured on 27 November 2026 on iPhone 17 Pro Max (iOS 26.5) and Apple Watch Series 12 (46mm) with the app’s demo data. The app’s `timeline` scene scrolls to offset 510, which no longer reaches the day log now that Today has more cards; the `timeline` captures here were taken at offset 1300 from a temporary copy of the app.
+The homepage uses ten captures per language: `now`, `last-feed`, `day`, `week`, `family-balance`, `page-sleep`, `menu`, `rewind-feeding` and the Watch `home` and `sleeping` scenes. Capture them with the app’s `AppStoreScreenshots/scripts/capture.sh` and `capture-watch.sh` into a directory of that layout. The current homepage set was captured on 8 December 2026 on iPhone 17 Pro Max and Apple Watch Series 12 (46mm) with the app’s demo data, in all ten languages. The feature and comparison pages still use the older English captures (`timeline`, `trends`, `sleep`, `breast`, `bottle`, `diapers`, `milestones`, `tummy`, `watch-nursing`), which show the app before its Now screen.
+
+## Homepage
+
+The homepage is written in Davor’s first person: why he built Milksy, the apps the family tried first (Nara Baby and Huckleberry), and the moments the app is for. The names Davor, Maria and Oliver are real. The quote attributed to Maria was drafted for the page: have her confirm or replace it (`quote` in each locale file) before deploying. The page does not mention price. Phone screenshots sit in a plain CSS bezel (`.device`); it is a border, not a device render.
 
 ## Search discovery
 

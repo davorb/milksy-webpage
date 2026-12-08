@@ -40,8 +40,8 @@ for(const file of files){
   assert(html.includes(`src="${badge}"`),`${file}: localized badge wrong`);
   const screenLocale=locale;
   const screens=[...html.matchAll(/data-screen="([^"]+)" data-screen-locale="([^"]+)"/g)];
-  assert.equal(screens.length,7,`${file}: homepage screenshots incomplete`);
-  assert.deepEqual(screens.map(match=>match[1]).sort(),['rewind','sleep','timeline','today','trends','watch-home','watch-sleeping']);
+  assert.equal(screens.length,10,`${file}: homepage screenshots incomplete`);
+  assert.deepEqual(screens.map(match=>match[1]).sort(),['day','family-balance','last-feed','menu','now','page-sleep','rewind','watch-home','watch-sleeping','week']);
   for(const screen of screens)assert.equal(screen[2],screenLocale,`${file}: ${screen[1]} screenshot language wrong`);
   if(screenLocale!=='en')for(const screen of screens)assert(fs.existsSync(`src/assets/screenshots/${screenLocale}/${screen[1]}.png`),`${file}: source screenshot missing`);
   const schema=JSON.parse(html.match(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/s)[1]);
