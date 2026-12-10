@@ -1,17 +1,21 @@
 import type { FAQ } from './site';
-export const reviewedOn = '2026-10-03';
-export const reviewedLabel = '3 October 2026';
-// Competitor sources were last checked on reviewedOn. Milksy’s own details follow the app and were updated later.
-export const updatedOn = '2026-11-27';
-export const updatedLabel = '27 November 2026';
+import { PRICE } from './site';
+// Each competitor source carries the date it was last read. Recheck a source before changing its date.
+export const updatedOn = '2026-12-10';
+export const updatedLabel = '10 December 2026';
+const checkedLabels = { '2026-10-03': '3 October 2026', '2026-12-10': '10 December 2026' } as const;
+type Checked = keyof typeof checkedLabels;
+const source = (label: string, url: string, checked: Checked) => ({ label, url, checked, checkedLabel: checkedLabels[checked] });
 export const sources = {
- nara: { label: 'Nara Baby — US App Store listing', url: 'https://apps.apple.com/us/app/nara-baby-pregnancy-tracker/id1444639029' },
- naraAndroid: { label: 'Nara Baby — Google Play listing', url: 'https://play.google.com/store/apps/details?id=com.naraorganics.nara&hl=en_US' },
- huckleberry: { label: 'Huckleberry — US App Store listing', url: 'https://apps.apple.com/us/app/huckleberry-baby-tracker/id1169136078' },
- huckleberryPricing: { label: 'Huckleberry — official pricing and sharing FAQ', url: 'https://huckleberrycare.com/pricing' },
- huckleberryAndroid: { label: 'Huckleberry — Google Play listing', url: 'https://play.google.com/store/apps/details?id=com.huckleberry_labs.app&hl=en_US' },
- babyTracker: { label: 'Baby Tracker by Nighp — US App Store listing', url: 'https://apps.apple.com/us/app/baby-tracker-newborn-log/id779656557' },
- nighp: { label: 'Nighp — official product overview', url: 'https://nighp.com/' },
+ naraFaq: source('Nara Baby — official app FAQ (price, trial, export)', 'https://nara.com/pages/nara-baby-app-faqs', '2026-12-10'),
+ nara: source('Nara Baby — US App Store listing', 'https://apps.apple.com/us/app/nara-baby-pregnancy-tracker/id1444639029', '2026-12-10'),
+ // Google Play pages could not be read on 10 December 2026, so these two keep their earlier date.
+ naraAndroid: source('Nara Baby — Google Play listing', 'https://play.google.com/store/apps/details?id=com.naraorganics.nara&hl=en_US', '2026-10-03'),
+ huckleberry: source('Huckleberry — US App Store listing', 'https://apps.apple.com/us/app/huckleberry-baby-tracker/id1169136078', '2026-12-10'),
+ huckleberryPricing: source('Huckleberry — official pricing and sharing FAQ', 'https://huckleberrycare.com/pricing', '2026-12-10'),
+ huckleberryAndroid: source('Huckleberry — Google Play listing', 'https://play.google.com/store/apps/details?id=com.huckleberry_labs.app&hl=en_US', '2026-10-03'),
+ babyTracker: source('Baby Tracker by Nighp — US App Store listing', 'https://apps.apple.com/us/app/baby-tracker-newborn-log/id779656557', '2026-12-10'),
+ nighp: source('Nighp — official product overview', 'https://nighp.com/', '2026-12-10'),
 };
 export type SourceId = keyof typeof sources;
 export type AppId = 'milksy' | 'nara' | 'huckleberry' | 'babyTracker';
@@ -28,11 +32,11 @@ export const criteria: Criterion[] = [
  { label: 'Trends / statistics', values: { milksy: 'Feeds, volume, diapers, sleep and tummy time; weekly Rewind', nara: 'Activity trends and sleep graphs', huckleberry: 'Basic reports free; enhanced reports paid', babyTracker: 'Charts and daily / weekly / monthly reports' } },
  { label: 'Partner / caregiver support', values: { milksy: 'Private iCloud family invitation', nara: 'Caregiver invitations', huckleberry: 'Caregivers sign into the same account', babyTracker: 'Multiple devices in a sync group' } },
  { label: 'Sync', values: { milksy: 'Apple CloudKit; both parents need iCloud', nara: 'Across caregivers and devices', huckleberry: 'Automatic device sync via shared login', babyTracker: 'Device sync; verify current setup in app' } },
- { label: 'Logging controls', values: { milksy: 'Plus menu, timers, Apple Watch app and Siri shortcuts', nara: 'Timers; hide unused activity types', huckleberry: 'One-touch tracking; paid text / voice / photo logging', babyTracker: 'Timers, Siri Shortcuts and Quick Log on supported devices' } },
- { label: 'Platforms', values: { milksy: 'iPhone, iPad and Apple Watch; iOS / iPadOS 18+', nara: 'iPhone, Apple Watch and Android', huckleberry: 'iPhone, iPad, Apple Watch and Android', babyTracker: 'iPhone, iPad, Apple Watch and Android' } },
- { label: 'Pricing', values: { milksy: 'Check the current App Store price', nara: 'US listing: $9.99 monthly; $69.99 lifetime. Check in-app eligibility.', huckleberry: 'Free logging. Website: Plus $5.74/mo; Premium $9.99/mo, each billed yearly.', babyTracker: 'Free core logging. US listing: remove ads $4.99; Plus $5.99/mo or $49.99/yr.' } },
- { label: 'Ads', values: { milksy: 'No in-app ads', nara: 'Android description says ad-free; current in-app experience unverified', huckleberry: 'Not confirmed from reviewed sources', babyTracker: 'Advertising listed; paid ad removal available' } },
- { label: 'Account requirements', values: { milksy: 'No separate Milksy login; iCloud for sharing', nara: 'Nara account for caregiver invitations', huckleberry: 'Huckleberry account; shared login for caregivers', babyTracker: 'Current login requirements not confirmed' } },
+ { label: 'Logging controls', values: { milksy: 'Plus menu, timers, Apple Watch app with a watch-face complication, Live Activities and Siri shortcuts. No Home Screen widgets.', nara: 'Timers; Apple Watch and Siri; hide unused activity types', huckleberry: 'One-touch tracking. Apple Watch, widgets, live lock screen updates and AI logging need Plus or Premium.', babyTracker: 'Timers, Siri Shortcuts and Quick Log on supported devices' } },
+ { label: 'Platforms', values: { milksy: 'iPhone, iPad and Apple Watch; iOS / iPadOS 18+', nara: 'iPhone, Apple Watch and Android', huckleberry: 'iPhone, iPad and Android; Apple Watch with a paid plan', babyTracker: 'iPhone, iPad, Apple Watch and Android' } },
+ { label: 'Pricing', values: { milksy: PRICE, nara: '$9.99 per month or $99.99 once for lifetime, after a 7-day trial. One payment covers every invited caregiver.', huckleberry: 'Free logging. Website: Plus $5.74/mo; Premium $9.99/mo, each billed yearly.', babyTracker: 'Free core logging. US listing: remove ads $4.99; Plus $5.99/mo or $49.99/yr.' } },
+ { label: 'Ads', values: { milksy: 'No in-app ads', nara: 'No ads, according to Nara’s FAQ', huckleberry: 'Not confirmed from reviewed sources', babyTracker: 'Advertising listed; paid ad removal available' } },
+ { label: 'Account requirements', values: { milksy: 'No separate Milksy login; iCloud for sharing', nara: 'Each invited caregiver creates a Nara account', huckleberry: 'Huckleberry account; shared login for caregivers', babyTracker: 'Current login requirements not confirmed' } },
  { label: 'Ease of logging', subjective: true, values: { milksy: 'Designed for short entries from Today', nara: 'Adjustable activity list may suit a wider routine', huckleberry: 'More logging methods if you choose Plus', babyTracker: 'Many shortcuts alongside detailed records' } },
  { label: 'Overall complexity', subjective: true, values: { milksy: 'Focused daily log', nara: 'Broader baby and parent journal', huckleberry: 'Logger plus optional guidance tools', babyTracker: 'Detailed logger, charts and optional cues' } },
 ];
@@ -40,58 +44,69 @@ export interface Comparison {
  slug: string; competitor: Exclude<AppId, 'milksy'>; title: string; description: string;
  angle: string; summary: string; screen: 'timeline' | 'breast' | 'trends'; alt: string;
  visualHeading: string; visualText: string; sources: SourceId[];
- sections: { heading: string; paragraphs: string[] }[];
+ sections: { heading: string; paragraphs: string[]; steps?: string[]; after?: string[]; sourceIds?: SourceId[] }[];
  choices: { heading: string; text: string }[]; faqs: FAQ[];
  relatedFeatures: { slug: string; label: string }[];
+ /** Put the written sections above the screenshot and table, for pages that answer a question first. */
+ answersFirst?: boolean;
 }
 export const comparisons: Comparison[] = [
  {
- slug: 'milksy-vs-nara-baby', competitor: 'nara', title: 'Milksy vs Nara Baby: A Focused Log or a Family Journal?',
- description: 'Compare Milksy and Nara Baby for feeds, caregiver sharing, growth and parent tracking. See where each fits, with sourced pricing and practical trade-offs.',
- angle: 'How much of family life do you want to log?',
- summary: 'Nara Baby makes sense if you want baby logs alongside pregnancy, postpartum and growth records. Milksy may suit parents who mainly want a quick daily timeline for feeds, diapers and handovers. Both support shared tracking; the main choice is how much you want the app to cover.',
+ slug: 'milksy-vs-nara-baby', competitor: 'nara', title: 'Nara Baby Alternative for Two Parents: Milksy vs Nara Baby',
+ description: 'Is Nara Baby free? It now needs a paid plan after a 7-day trial. See what happens to your data, how to export it, and whether Milksy suits two parents on iPhone.',
+ angle: 'A Nara Baby alternative for two parents', answersFirst: true,
+ summary: 'Nara Baby now needs a paid plan: after a 7-day trial you have to subscribe or buy lifetime access to keep logging. Your records stay readable and you can export them. Milksy is a shared baby log for two parents, and both of you need Apple devices. It covers feeds, sleep and diapers, and leaves out growth charts and Android.',
  screen: 'timeline', alt: 'Milksy daily timeline showing bottle amounts and left and right nursing durations',
  visualHeading: 'Start with the daily view', visualText: 'This is Milksy’s actual timeline. Nara lets you hide activities you do not use, so a broader feature list does not automatically mean a busier day. Look at both interfaces before choosing.',
- sources: ['nara', 'naraAndroid'],
+ sources: ['naraFaq', 'nara', 'naraAndroid'],
  sections: [
- { heading: 'The key difference: baby log or parent journal?', paragraphs: ['Nara combines baby activity with pregnancy and postpartum records. That can be useful if you want your own recovery and routines beside the baby’s day. Milksy concentrates on recording everyday care and looking back through Today and Trends.', 'If you are looking for an alternative to Nara Baby, first decide what you would miss. A focused feeding log can replace the job of remembering feeds, but it does not replace a pregnancy journal or growth record.'] },
- { heading: 'Where Nara Baby is better', paragraphs: ['Nara offers weight, height and head-size records, plus parent health and journal tools. Those are clear reasons to choose it when you want a wider family record. Milksy does not have growth measurement charts or pregnancy and postpartum journals.', 'Nara also has an Android app. If a caregiver uses Android, Milksy cannot be the shared app for that household. Nara’s ability to hide unused activities is worth considering if you want both breadth and a simpler daily view.'] },
- { heading: 'Where Milksy may fit better', paragraphs: ['Milksy puts a chronological day and quick logging close together. Its Plus menu holds bottles, breastfeeding, sleep, diapers and the other care logs, and the Apple Watch app covers the most common ones. You may prefer that arrangement if your regular question is simply what happened last, and when.', 'For parents already using iCloud, a private family invitation keeps sharing within their Apple setup. This is a different account model, rather than a claim that sharing is faster or more reliable than Nara.'] },
- { heading: 'Check the offer before switching', paragraphs: ['Nara’s US App Store listing currently includes monthly and lifetime purchases, while its Android description still calls the app free. We would not use that description as a promise of ongoing free access. The exact paywall, trial and eligibility need checking inside the app.', 'If you already have a history in Nara, keep an accessible copy before moving. A Milksy backup restores Milksy records; we have not verified a direct Nara import. Try logging a feed and a diaper with your partner before committing to a new routine.'] },
+ { heading: 'Is Nara Baby still free?', paragraphs: ['No. Nara’s FAQ describes it as a paid app with two plans: $9.99 per month, or $99.99 once for lifetime access. It also mentions occasional promotions for qualifying users.', 'New families get a 7-day trial with full access. It starts when you log your first entry and needs no card. One payment covers everyone you have invited, so a couple pays once, not twice. Apple Watch is included and the app has no ads.', 'For a family using Nara today, the practical change is this: without a plan, the app becomes read-only.'], sourceIds: ['naraFaq'] },
+ { heading: 'What happens to my Nara data?', paragraphs: ['Nothing is deleted. Nara’s FAQ says that without a plan you can still view and export everything you logged. You cannot add new entries until you subscribe.', 'So there is no rush. Your history stays where it is while you decide.'], sourceIds: ['naraFaq'] },
+ { heading: 'How to export your Nara Baby data', paragraphs: ['Nara exports one child at a time as a CSV file, which opens in Excel or Numbers. Export works without a plan.'], steps: ['Open the main Activity screen.', 'Tap the avatar next to your child’s name.', 'Tap Export Data.'], after: ['Save the file somewhere you will find it again, such as iCloud Drive. Milksy cannot import a Nara file. Your history stays in that file and in Nara, and in Milksy you start from today.'], sourceIds: ['naraFaq'] },
+ { heading: 'Is Milksy a good Nara Baby alternative for us?', paragraphs: ['It can be, if three things are true: there are two of you sharing the care, you both have an iPhone or iPad, and what you mostly want to know is what happened last, and when.', 'Milksy keeps one shared log through iCloud. There is no Milksy account to create and there are no ads. Either of you can log from an Apple Watch, and Family balance shows how the feeds, diapers and nights are split between you.', PRICE, 'It is not a good replacement if you rely on what Nara does beyond the daily log. That is the next section.'] },
+ { heading: 'When Nara Baby is the better choice', paragraphs: ['If one of you has an Android phone, stay with Nara or pick another app. Milksy has no Android version, so it cannot be your shared log.', 'Nara records weight, height and head size, and has pregnancy and postpartum tracking for the parent. Milksy has no growth charts and no parent journal.', 'And if Nara already works for your family, paying may simply be the easier path. $99.99 once covers every caregiver you invite and any children you add later, and your history stays in one place.'], sourceIds: ['naraFaq', 'nara', 'naraAndroid'] },
+ { heading: 'Try Milksy without losing anything', paragraphs: ['You do not have to choose on day one. Export your Nara data first. Then install Milksy on both phones, make sure you are both signed in to iCloud, and invite your partner from Family settings.', 'Log one feed and one diaper each. If your partner’s entries show up on your phone and it feels right, carry on. If not, Nara still has everything.'] },
  ],
  choices: [
- { heading: 'You want your own recovery in the same app', text: 'Choose Nara for its pregnancy and postpartum tools.' },
- { heading: 'You want a simple feeding log for two Apple users', text: 'Consider Milksy if its Today view and iCloud invitation fit your handovers.' },
- { heading: 'You want growth measurements or Android access', text: 'Nara is the better match for those requirements.' },
+ { heading: 'Two parents, both on iPhone, one simple shared log', text: 'Try Milksy. Export your Nara data first so you keep your history.' },
+ { heading: 'One of you uses Android', text: 'Stay with Nara or choose another cross-platform tracker. Milksy is for Apple devices only.' },
+ { heading: 'You want growth records or a pregnancy and postpartum journal', text: 'Nara is the better match. Milksy does not have them.' },
  ],
  faqs: [
- { question: 'Is Milksy a Nara Baby alternative?', answer: 'For feeding, diapers, sleep, tummy time, pumping and a shared daily record, it can be. It does not replace Nara’s growth measurements or pregnancy and postpartum tracking, and it has no Android version.' },
- { question: 'Is Nara Baby free?', answer: 'Its US App Store listing includes monthly and lifetime purchases. Its Android description still says free. Check the current in-app offer; we have not confirmed trial terms or which accounts retain free access.' },
- { question: 'Can I move my Nara history to Milksy?', answer: 'A direct Nara-to-Milksy import has not been verified. Keep your existing records accessible and try Milksy before changing your family’s tracking routine.' },
- ], relatedFeatures: [{ slug: 'baby-feeding-tracker', label: 'Milksy’s feeding timeline' }, { slug: 'diaper-tracker', label: 'Diaper logging' }, { slug: 'baby-tracker-for-couples', label: 'iCloud sharing for parents' }],
+ { question: 'Is Nara Baby free?', answer: 'No. Nara’s FAQ lists $9.99 per month or $99.99 once for lifetime access, after a 7-day trial that needs no card. Without a plan you can view and export your data but not add entries. Checked on 10 December 2026.' },
+ { question: 'What happens to my Nara Baby data if I don’t pay?', answer: 'It stays saved. Nara’s FAQ says you can still view and export everything you logged. You cannot add new entries until you subscribe.' },
+ { question: 'How do I export my data from Nara Baby?', answer: 'On the main Activity screen, tap the avatar next to your child’s name, then tap Export Data. Nara saves a CSV file for that child.' },
+ { question: 'Is Milksy a good Nara Baby alternative?', answer: 'For two parents on Apple devices who want a shared log of feeds, sleep and diapers, yes. Not if one of you uses Android, or if you need growth charts or pregnancy and postpartum tracking.' },
+ { question: 'Can I import my Nara history into Milksy?', answer: 'No. Milksy has no Nara import. Keep your exported CSV file as your record and start logging in Milksy from today.' },
+ { question: 'Is Milksy free?', answer: PRICE },
+ ], relatedFeatures: [{ slug: 'baby-tracker-for-couples', label: 'iCloud sharing for two parents' }, { slug: 'baby-feeding-tracker', label: 'Milksy’s feeding timeline' }, { slug: 'apple-watch-baby-tracker', label: 'Milksy on Apple Watch' }],
  },
  {
  slug: 'milksy-vs-huckleberry', competitor: 'huckleberry', title: 'Milksy vs Huckleberry: Daily Tracking or Sleep Guidance?',
- description: 'Milksy or Huckleberry? Compare everyday tracking, shared logs and paid sleep tools. A practical guide for parents choosing a logger or more guidance.',
+ description: 'Milksy or Huckleberry? Compare everyday tracking, shared logs, paid sleep tools and which plan includes Apple Watch and widgets. A practical guide for two parents.',
  angle: 'A record of the day, or help planning the next nap?',
- summary: 'Huckleberry is the stronger fit if you want sleep predictions and guidance, with those tools in paid memberships. Its basic tracker is free. Milksy may suit you if you want to log the day, share it with your partner and see a simple next-nap estimate from your own logs, without coaching or plans.',
+ summary: 'Huckleberry is the stronger fit if you want sleep predictions and guidance, with those tools in paid memberships. Its basic tracker is free, but its Apple Watch app and widgets need a paid plan. Milksy is a shared log for two parents, and both of you need Apple devices. It may suit you if you want to log the day together and see a simple next-nap estimate from your own logs, without coaching or plans.',
  screen: 'trends', alt: 'Milksy Trends showing logged feeding totals, bottle volume and breastfeeding duration',
  visualHeading: 'Looking back at what happened', visualText: 'Milksy’s Trends summarize your saved records, and its sleep estimate comes from the same logs. Huckleberry combines tracking with optional planning and guidance tools. Decide whether you want a history, guidance, or both.',
  sources: ['huckleberry', 'huckleberryPricing', 'huckleberryAndroid'],
  sections: [
  { heading: 'The key difference: an estimate or a sleep programme?', paragraphs: ['Milksy’s feeding rhythm cards describe intervals in your recent logs. For sleep, Milksy shows an estimate of the next nap or bedtime, learned from your own sleep history. It is a pattern from your records, not a sleep coaching service.', 'Huckleberry offers SweetSpot nap and bedtime predictions in Plus, alongside guidance tools. Premium adds personalized sleep plans. If guidance on sleep is why you are choosing an app, those are substantive differences.'] },
  { heading: 'Where Huckleberry is better', paragraphs: ['Huckleberry has a free logging tier, and paid tools for parents who want more help with routines. It also supports Android and growth tracking, so it covers needs that Milksy does not.', 'A Huckleberry alternative should not be presented as an equivalent sleep service just because it has a sleep timer and an estimate. We have not compared Milksy’s estimate with SweetSpot, and Milksy has no personalized sleep plans.'] },
+ { heading: 'Apple Watch and widgets need a paid Huckleberry plan', paragraphs: ['Huckleberry’s pricing page puts Apple Watch, widgets, live lock screen updates and AI logging in one row. That row is included in Plus and Premium, and not in the free tier. On iPhone, Plus is $11.99 per month or $68.99 per year, which is the $5.74 per month the pricing page shows.', 'Milksy’s Apple Watch app, its watch-face complication and its Live Activities are in the app today at no cost. Milksy does not have Home Screen widgets. If a widget on your Home Screen matters to you, Huckleberry Plus has one and Milksy does not.'], sourceIds: ['huckleberryPricing', 'huckleberry'] },
  { heading: 'Where Milksy may fit better', paragraphs: ['If you already know you want a record rather than guidance, Milksy’s focus may appeal. Bottles and nursing sit in one timeline, with Trends for reviewing the day and simple controls for entering the next event.', 'Milksy uses separate parents’ iCloud accounts joined by an invitation. Huckleberry’s official sharing instructions have caregivers sign into the same account. Choose the setup that you are comfortable maintaining. Neither approach proves an advantage in sync speed.'] },
- { heading: 'Compare free tracking with the right paid tier', paragraphs: ['Huckleberry’s free tier includes logging, basic reports and device sync. Do not buy a sleep membership simply to get a shared baby log if those free tools already do the job.', 'The pricing page displays Plus at $5.74 per month and Premium at $9.99 per month when billed yearly. Those are annual-billing equivalents, not month-to-month offers. Regional prices and checkout terms can differ. Start with the features you need, then check the matching tier.'] },
+ { heading: 'Compare free tracking with the right paid tier', paragraphs: ['Huckleberry’s free tier includes logging, basic reports and device sync. Do not buy a sleep membership simply to get a shared baby log if those free tools already do the job.', 'The pricing page displays Plus at $5.74 per month and Premium at $9.99 per month when billed yearly. Those are annual-billing equivalents. The US App Store listing shows $11.99 and $14.99 for the month-to-month versions. Regional prices and checkout terms can differ. Start with the features you need, then check the matching tier.', PRICE], sourceIds: ['huckleberryPricing', 'huckleberry'] },
  ],
  choices: [
  { heading: 'Sleep guidance is your main concern', text: 'Look at Huckleberry’s paid sleep tools and their age requirements.' },
- { heading: 'You mainly want to remember feeds and handovers', text: 'Try Milksy’s timeline and logging controls; Huckleberry’s free tier is also a reasonable option.' },
+ { heading: 'Two parents on iPhone who mainly want feeds and handovers', text: 'Try Milksy’s shared timeline and Apple Watch app. Huckleberry’s free tier is also a reasonable option if you do not need its Watch app.' },
  { heading: 'One parent uses Android, or you need growth logs', text: 'Huckleberry meets those requirements; Milksy does not.' },
  ],
  faqs: [
  { question: 'Does Milksy have a SweetSpot equivalent?', answer: 'Partly. Milksy shows an estimate for the next nap or bedtime once it has enough of your sleep logs. We have not compared it with SweetSpot, and Milksy does not offer personalized sleep plans or coaching.' },
  { question: 'Do I need Huckleberry Plus to share tracking?', answer: 'No. Huckleberry’s official pricing page includes multi-device sync in its free tier. Caregivers share the same account login.' },
+ { question: 'Is Huckleberry’s Apple Watch app free?', answer: 'No. Huckleberry’s pricing page lists Apple Watch, widgets and live lock screen updates under Plus and Premium, not under the free tier. Checked on 10 December 2026.' },
+ { question: 'Does Milksy have widgets?', answer: 'Milksy has an Apple Watch complication and Live Activities for running timers and feed reminders. It has no Home Screen widgets.' },
+ { question: 'Is Milksy free?', answer: PRICE },
  { question: 'Is Milksy a simpler Huckleberry alternative?', answer: 'It may feel simpler if you want a focused Today timeline without guidance tools. That is a preference, not a measured speed advantage. Huckleberry’s free tracker may also cover your everyday needs.' },
  ], relatedFeatures: [{ slug: 'baby-sleep-tracker', label: 'Sleep tracking and next-nap estimates' }, { slug: 'baby-feeding-tracker', label: 'Feeding logs and descriptive trends' }, { slug: 'baby-tracker-for-couples', label: 'Sharing a timeline with your partner' }],
  },

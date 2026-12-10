@@ -34,6 +34,7 @@ for(const file of files){
   const languageURLs=new Map(alternates.map(match=>[match[1],match[2]]));
   for(const language of locales)assert.equal(languageURLs.get(language),origin+homeRoute(language),`${file}: missing or wrong ${language} alternate`);
   assert.equal(languageURLs.get('x-default'),origin+'/',`${file}: x-default wrong`);
+  assert.equal(html.split(copyFor(locale).price.replace(/&/g,'&amp;')).length-1,4,`${file}: price line should appear by both download buttons, in the FAQ and in its schema`);
   assert(html.includes('class="language-switcher"'),`${file}: switcher missing`);
   for(const language of locales)assert(html.includes(`href="${homeRoute(language)}" lang="${language}" hreflang="${language}"`),`${file}: switcher missing ${language}`);
   const badge=locale==='en'?'/app-store-badge.svg':`/badges/${locale}.svg`;
@@ -46,7 +47,7 @@ for(const file of files){
   if(screenLocale!=='en')for(const screen of screens)assert(fs.existsSync(`src/assets/screenshots/${screenLocale}/${screen[1]}.png`),`${file}: source screenshot missing`);
   const schema=JSON.parse(html.match(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/s)[1]);
   for(const type of ['WebSite','FAQPage'])assert(schema.some(item=>item['@type']===type && item.inLanguage===locale),`${file}: ${type} language wrong`);
-  assert.equal(schema.find(item=>item['@type']==='FAQPage').mainEntity.length,6,`${file}: FAQ incomplete`);
+  assert.equal(schema.find(item=>item['@type']==='FAQPage').mainEntity.length,7,`${file}: FAQ incomplete`);
  }else assert.equal(alternates.length,0,`${file}: untranslated page claims translated equivalents`);
  assert(!/<meta[^>]+(?:name="robots"|name="googlebot")[^>]+content="[^"]*noindex/i.test(html),`${file}: indexing blocked`);
  assert(!/http-equiv="refresh"/i.test(html),`${file}: HTML redirect found`);

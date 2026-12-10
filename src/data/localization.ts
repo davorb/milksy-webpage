@@ -30,7 +30,8 @@ export const screenshotLocales: Record<Locale, Locale> = {
 export const badgePath = (locale: Locale) => locale === 'en' ? '/app-store-badge.svg' : `/badges/${locale}.svg`;
 export function homeFAQs(copy: HomeCopy) {
  return [
-  { question: copy.faq1q, answer: copy.faq1a }, { question: copy.faq2q, answer: copy.faq2a },
+  { question: copy.faq1q, answer: copy.faq1a }, { question: copy.faq7q, answer: `${copy.price} ${copy.faq7a}` },
+  { question: copy.faq2q, answer: copy.faq2a },
   { question: copy.faq3q, answer: copy.faq3a }, { question: copy.faq4q, answer: copy.faq4a },
   { question: copy.faq5q, answer: copy.faq5a }, { question: copy.faq6q, answer: copy.faq6a },
  ];

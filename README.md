@@ -72,11 +72,11 @@ The homepage uses ten captures per language: `now`, `last-feed`, `day`, `week`, 
 
 ## Homepage
 
-The homepage is written in Davor’s first person: why he built Milksy, the apps the family tried first (Nara Baby and Huckleberry), and the moments the app is for. The names Davor, Maria and Oliver are real. The quote attributed to Maria was drafted for the page: have her confirm or replace it (`quote` in each locale file) before deploying. The page does not mention price. Phone screenshots sit in a plain CSS bezel (`.device`); it is a border, not a device render.
+The homepage is written in Davor’s first person: why he built Milksy, the apps the family tried first (Nara Baby and Huckleberry), and the moments the app is for. The names Davor, Maria and Oliver are real. The quote attributed to Maria was drafted for the page: have her confirm or replace it (`quote` in each locale file) before deploying. The price line (`price` in each locale file) sits under both download buttons and in the FAQ; the English line is exported as `PRICE` from `src/data/site.ts` for the comparison and feature pages. The nine non-English price lines were machine-drafted on 10 December 2026 and need a native read. Phone screenshots sit in a plain CSS bezel (`.device`); it is a border, not a device render.
 
 ## Search discovery
 
-Unique titles/descriptions, canonical URLs, Open Graph and X cards, a 1200×630 social image, favicon, Apple touch icon, Smart App Banner, visible FAQ answers, MobileApplication/SoftwareApplication and WebSite JSON-LD, plus FAQPage and BlogPosting where applicable. No invented prices, ratings, reviews or user numbers.
+Unique titles/descriptions, canonical URLs, Open Graph and X cards, a 1200×630 social image, favicon, Apple touch icon, Smart App Banner, visible FAQ answers, MobileApplication/SoftwareApplication and WebSite JSON-LD, plus FAQPage and BlogPosting where applicable. Milksy’s price is stated once (see Homepage). No invented ratings, reviews or user numbers.
 
 `robots.txt` allows regular search crawlers and explicitly allows OAI-SearchBot. GPTBot is blocked independently. Discovery and indexing remain search-engine decisions; structured data does not guarantee enhanced search results.
 

@@ -1,0 +1,6 @@
+---
+import { sources, type Comparison } from '../data/comparisons';
+interface Props { sections: Comparison['sections'] }
+const { sections } = Astro.props;
+---
+<div class="comparison-prose">{sections.map((section, index) => <section id={index === 0 ? "differences" : undefined}><h2>{section.heading}</h2>{section.paragraphs.map(paragraph => <p>{paragraph}</p>)}{section.steps && <ol>{section.steps.map(step => <li>{step}</li>)}</ol>}{section.after?.map(paragraph => <p>{paragraph}</p>)}{section.sourceIds && <p class="source-note">{section.sourceIds.length > 1 ? 'Sources' : 'Source'}: {section.sourceIds.map((id, i) => <>{i > 0 && '; '}<a href={sources[id].url}>{sources[id].label}</a>, checked {sources[id].checkedLabel}</>)}.</p>}</section>)}</div>

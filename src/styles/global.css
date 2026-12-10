@@ -95,3 +95,4 @@ html[lang="ja"] .letter .signature span,html[lang="ja"] .letter blockquote p{fon
 .plain-grid{grid-template-columns:1fr 1fr;gap:34px 22px;margin-top:40px}.home .values{margin-top:70px}.home-closing{padding-block:50px 20px}}
 .watch-panel .watch-screen{width:190px}html[lang="ja"] .home-hero h1{font-size:clamp(32px,5vw,66px)}
 @media(max-width:680px){.watch-panel .watch-screen{width:136px;border-radius:26px}html[lang="ja"] .home-hero h1{font-size:clamp(30px,8.4vw,48px)}}
+.price-note{font-size:14px!important;line-height:1.55!important;max-width:470px;margin:10px auto 0!important;color:var(--ink)}.source-note{font-size:13px!important;line-height:1.65!important}.comparison-prose ol{padding-left:24px;color:var(--muted);line-height:1.8;margin-bottom:18px;font-size:17px}.comparison-sources li span{font-size:13px}
