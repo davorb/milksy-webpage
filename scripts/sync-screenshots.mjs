@@ -16,13 +16,13 @@ if (sources.length > 1 || sources.some(arg => arg.startsWith('--'))) {
 const source = sources.length ? path.resolve(sources[0]) : path.resolve(root, '../Milksy/AppStoreScreenshots/source');
 // Website name -> capture (device folder / app screenshot scene).
 const screens = {
- now: 'iphone/now', 'last-feed': 'iphone/last-feed', day: 'iphone/day', week: 'iphone/week',
+ now: 'iphone/now', 'last-feed': 'iphone/page-feeding', day: 'iphone/day', week: 'iphone/week',
  'family-balance': 'iphone/family-balance', 'page-sleep': 'iphone/page-sleep', menu: 'iphone/menu',
  rewind: 'iphone/rewind-feeding', 'watch-home': 'watch/home', 'watch-sleeping': 'watch/sleeping',
 };
 const englishOnly = {
- timeline: 'iphone/timeline', trends: 'iphone/trends', sleep: 'iphone/sleep-trends',
- breast: 'iphone/breast', bottle: 'iphone/bottle', diapers: 'iphone/diapers', milestones: 'iphone/milestones',
+ breast: 'iphone/breast', bottle: 'iphone/bottle', 'page-diapers': 'iphone/page-diapers',
+ 'sleep-running': 'iphone/sleep-running', pumping: 'iphone/page-pumping', milestones: 'iphone/milestones',
  tummy: 'iphone/tummy-time-running', 'watch-nursing': 'watch/nursing',
 };
 const locales = (await fs.readdir(path.join(root, 'src/assets/screenshots'), { withFileTypes: true }))

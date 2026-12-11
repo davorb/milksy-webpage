@@ -32,7 +32,7 @@ html[lang="ja"] h1,html[lang="ja"] h2,html[lang="ja"] h3{letter-spacing:0;line-h
 .page-breadcrumb{padding-block:16px 0}.page-breadcrumb ol{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}.page-breadcrumb li+li::before{content:"/";margin-right:8px;color:var(--muted)}
 
 /* Eight feature cards, sleep/Apple Watch/Rewind sections */
-.feature-grid{grid-template-columns:repeat(4,1fr)}.feature-card,.feature-card:nth-child(n+4){grid-column:auto;padding:24px}.feature-card h3{font-size:21px}.sleep .icon-tile{background:#eeecfb;color:#5b4bc4}.tummy .icon-tile{background:#fcebef;color:#b8324f}
+.feature-grid{grid-template-columns:repeat(4,1fr)}.feature-card,.feature-card:nth-child(n+4){grid-column:auto;padding:24px}.feature-card h3{font-size:21px}.sleep .icon-tile{background:#eeecfb;color:#5b4bc4}.tummy .icon-tile{background:#fcebef;color:#b8324f}.pump .icon-tile{background:#e2f4f0;color:#12735f}
 .watch-screen{width:190px;border-radius:36px;border:0;background:#000;box-shadow:0 22px 60px #233a6b30}.screenshot-stage .watch-screen,.landing-hero .watch-screen{width:190px}.watch-stage{gap:20px;align-items:center;padding-inline:0}.landing-hero .watch-stage{background:none;flex-wrap:wrap}.landing-hero .watch-stage .watch-screen{margin:0}
 @media(max-width:900px){.feature-grid{grid-template-columns:1fr 1fr}.screenshot-stage .watch-screen,.landing-hero .watch-screen{width:160px}.watch-stage{gap:14px}}
 @media(max-width:680px){.feature-grid{grid-template-columns:1fr}.screenshot-stage .watch-screen,.landing-hero .watch-screen{width:140px;border-radius:27px}.watch-stage{gap:12px;justify-content:center}}
@@ -74,7 +74,7 @@ html[lang="ja"] h1,html[lang="ja"] h2,html[lang="ja"] h3{letter-spacing:0;line-h
 .panel .device{width:290px}
 .panel-blue{background:#eaf1ff}.panel-sand{background:#f8f1e7}.panel-lilac{background:#f2ebfa}.panel-ink{background:#eef1f6}
 .watch-panel{height:auto;padding-block:80px;gap:36px;align-items:center}
-.plain-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:50px 36px;margin-top:64px}
+.plain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:50px 36px;margin-top:64px}
 .plain-card{display:block}.plain-card .icon-tile{margin-bottom:18px}
 .plain-card h3{font-size:19px;letter-spacing:-.02em}.plain-card p{font-size:14px;margin-top:9px;line-height:1.6}
 .plain-card .card-link{margin-top:14px}

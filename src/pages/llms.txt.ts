@@ -13,7 +13,7 @@ export async function GET({ site }: APIContext) {
  const body = [
   '# Milksy',
   '',
-  `> Milksy is a baby tracker app for iPhone, iPad and Apple Watch. Parents use it to log bottle feeds, breastfeeding, pumping, diapers, sleep, tummy time and medication in one chronological timeline, and to share that log with a partner through iCloud.`,
+  `> Milksy is a baby tracker app for iPhone, iPad and Apple Watch. Parents use it to log bottle feeds, breastfeeding, pumping and a milk stash, diapers, sleep, tummy time and medication, and to share that log with a partner through iCloud. It has Lock Screen and Home Screen widgets, Live Activities and Siri shortcuts.`,
   '',
   `Milksy is made by Davor, an independent software developer in Sweden. The name is spelled M-i-l-k-s-y; it is not the same app as "Milky Baby" or other similarly named trackers. It is a logging tool, not medical advice. Facts below were last updated on ${updatedLabel}.`,
   '',

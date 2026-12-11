@@ -4,7 +4,7 @@ import type { ImageMetadata } from 'astro';
 import { screenshotLocales, type Locale } from '../data/localization';
 // Raw simulator captures, one folder per language. English also holds the screens only used on English pages.
 const captures = import.meta.glob<ImageMetadata>('../assets/screenshots/*/*.png', { eager: true, import: 'default' });
-export type Screen = 'now' | 'last-feed' | 'day' | 'week' | 'family-balance' | 'page-sleep' | 'menu' | 'today' | 'timeline' | 'trends' | 'sleep' | 'rewind' | 'tummy' | 'breast' | 'bottle' | 'diapers' | 'milestones' | 'watch-home' | 'watch-nursing' | 'watch-sleeping';
+export type Screen = 'now' | 'last-feed' | 'day' | 'week' | 'family-balance' | 'page-sleep' | 'menu' | 'rewind' | 'sleep-running' | 'tummy' | 'breast' | 'bottle' | 'page-diapers' | 'pumping' | 'milestones' | 'watch-home' | 'watch-nursing' | 'watch-sleeping';
 interface Props { screen: Screen; alt: string; eager?: boolean; class?: string; locale?: Locale }
 const { screen, alt, eager = false, class: className, locale = 'en' } = Astro.props;
 const imageLocale = screenshotLocales[locale];

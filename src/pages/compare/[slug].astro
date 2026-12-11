@@ -39,6 +39,6 @@ const schema = [
   <section class="comparison-prose" id="questions"><h2>Useful questions</h2><FAQ items={page.faqs}/></section>
   <aside class="comparison-related" aria-label="Related comparisons and features"><h2>Keep comparing</h2><ul><li><a href="/compare/">All four baby tracking apps compared</a></li>{comparisons.filter(item => item.slug !== page.slug).map(item => <li><a href={`/compare/${item.slug}/`}>Milksy vs {appNames[item.competitor]}</a></li>)}</ul><h3>See how Milksy works</h3><ul>{page.relatedFeatures.map(feature => <li><a href={`/${feature.slug}/`}>{feature.label}</a></li>)}</ul></aside>
   <ComparisonSources ids={page.sources}/>
-  <section class="closing glass"><h2>Track the useful stuff.<br/>Then get on with your day.</h2><p>Milksy is for parents who want to track the useful stuff without turning baby tracking into another job. If that sounds like you, try its daily timeline on iPhone, iPad or Apple Watch. {PRICE}</p><StoreLink label="See Milksy on the App Store"/></section>
+  <section class="closing glass"><h2>Track the useful stuff.<br/>Then get on with your day.</h2><p>Milksy is for parents who want to track the useful stuff without turning baby tracking into another job. If that sounds like you, try its daily log on iPhone, iPad or Apple Watch. {PRICE}</p><StoreLink label="See Milksy on the App Store"/></section>
  </div>
 </Layout>
