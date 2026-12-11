@@ -39,9 +39,9 @@ const features = [
   <p class="price-note">{copy.price}</p>
  </section>
  <div class="phone-row">
-  <AppScreenshot screen="menu" locale={locale} alt={label(copy.logSeconds)} class="device row-device"/>
+  <AppScreenshot screen="page-diapers" locale={locale} alt={label(copy.diaperTitle)} class="device row-device"/>
   <AppScreenshot screen="page-sleep" locale={locale} alt={label(copy.sleepTitle)} class="device row-device"/>
-  <AppScreenshot screen="now" locale={locale} alt={copy.nowAlt} eager class="device row-device"/>
+  <AppScreenshot screen="now" locale={locale} alt={copy.nowAlt} eager class="device row-device" sequence={{ name: 'menu', frames: 26 }}/>
   <AppScreenshot screen="week" locale={locale} alt={label(copy.checkTotals)} class="device row-device"/>
   <AppScreenshot screen="rewind" locale={locale} alt={copy.rewindAlt} class="device row-device"/>
  </div>

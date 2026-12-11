@@ -61,6 +61,7 @@ const schema = [
  <footer class="site-footer wrap"><div><a class="brand" href={homePath(locale)}><img src="/app-icon-small.webp" width="30" height="30" alt=""/>Milksy</a><p>{copy.tagline}</p></div><nav aria-label={copy.footerNav}><a href="/about/" hreflang="en">{copy.about}{englishNote}</a><a href="/privacy/" hreflang="en">{copy.privacy}{englishNote}</a><a href="/blog/" hreflang="en">{copy.articles}{englishNote}</a><a href="/compare/" hreflang="en">{locale === 'en' ? 'Compare apps' : copy.compare}{englishNote}</a><a href="mailto:davor@davor.se">{copy.contact}</a></nav><p class="legal">© {new Date().getFullYear()} Milksy. {copy.legal}</p></footer>
  <script>
   import '../scripts/analytics';
+  import '../scripts/motion';
  </script>
 </body>
 </html>

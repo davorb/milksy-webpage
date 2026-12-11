@@ -17,11 +17,11 @@ const source = sources.length ? path.resolve(sources[0]) : path.resolve(root, '.
 // Website name -> capture (device folder / app screenshot scene).
 const screens = {
  now: 'iphone/now', 'last-feed': 'iphone/page-feeding', day: 'iphone/day', week: 'iphone/week',
- 'family-balance': 'iphone/family-balance', 'page-sleep': 'iphone/page-sleep', menu: 'iphone/menu',
+ 'family-balance': 'iphone/family-balance', 'page-sleep': 'iphone/page-sleep', 'page-diapers': 'iphone/page-diapers',
  rewind: 'iphone/rewind-feeding', 'watch-home': 'watch/home', 'watch-sleeping': 'watch/sleeping',
 };
 const englishOnly = {
- breast: 'iphone/breast', bottle: 'iphone/bottle', 'page-diapers': 'iphone/page-diapers',
+ breast: 'iphone/breast', bottle: 'iphone/bottle',
  'sleep-running': 'iphone/sleep-running', pumping: 'iphone/page-pumping', milestones: 'iphone/milestones',
  tummy: 'iphone/tummy-time-running', 'watch-nursing': 'watch/nursing',
 };

@@ -42,9 +42,11 @@ for(const file of files){
   const screenLocale=locale;
   const screens=[...html.matchAll(/data-screen="([^"]+)" data-screen-locale="([^"]+)"/g)];
   assert.equal(screens.length,10,`${file}: homepage screenshots incomplete`);
-  assert.deepEqual(screens.map(match=>match[1]).sort(),['day','family-balance','last-feed','menu','now','page-sleep','rewind','watch-home','watch-sleeping','week']);
+  assert.deepEqual(screens.map(match=>match[1]).sort(),['day','family-balance','last-feed','now','page-diapers','page-sleep','rewind','watch-home','watch-sleeping','week']);
   for(const screen of screens)assert.equal(screen[2],screenLocale,`${file}: ${screen[1]} screenshot language wrong`);
   if(screenLocale!=='en')for(const screen of screens)assert(fs.existsSync(`src/assets/screenshots/${screenLocale}/${screen[1]}.png`),`${file}: source screenshot missing`);
+  const sequence=html.match(/data-seq="([^"]+)" data-seq-count="(\d+)"/); assert(sequence,`${file}: scroll sequence missing`);
+  for(let frame=0;frame<Number(sequence[2]);frame++)assert(fs.existsSync(`dist/seq/${sequence[1]}/${screenLocale}/${String(frame).padStart(2,'0')}.webp`),`${file}: sequence frame ${frame} missing`);
   const schema=JSON.parse(html.match(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/s)[1]);
   for(const type of ['WebSite','FAQPage'])assert(schema.some(item=>item['@type']===type && item.inLanguage===locale),`${file}: ${type} language wrong`);
   assert.equal(schema.find(item=>item['@type']==='FAQPage').mainEntity.length,7,`${file}: FAQ incomplete`);
