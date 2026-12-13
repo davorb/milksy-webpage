@@ -3,12 +3,16 @@ import { locales, translations, languageNames, homePath, type Locale } from '../
 interface Props { locale: Locale; home?: boolean }
 const { locale, home = false } = Astro.props;
 const copy = translations[locale];
+const shortCode = locale === 'pt-BR' ? 'PT' : locale.toUpperCase();
 ---
-<div class="language-bar wrap">
- <details class="language-switcher">
-  <summary><span>{copy.language}</span><span lang={locale}>{languageNames[locale]}</span><span aria-hidden="true">⌄</span></summary>
-  <nav aria-label={copy.language}>
-   {locales.map(language => <a href={homePath(language)} lang={language} hreflang={language} aria-current={home && language === locale ? 'page' : undefined}>{languageNames[language]}{home && language === locale && <span aria-hidden="true">✓</span>}</a>)}
-  </nav>
- </details>
-</div>
+<details class="language-switcher">
+ <summary aria-label={`${copy.language}: ${languageNames[locale]}`}>
+  <svg class="globe-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+  <span class="lang-full" lang={locale}>{languageNames[locale]}</span>
+  <span class="lang-short" aria-hidden="true">{shortCode}</span>
+  <span class="lang-caret" aria-hidden="true">⌄</span>
+ </summary>
+ <nav aria-label={copy.language}>
+  {locales.map(language => <a href={homePath(language)} lang={language} hreflang={language} aria-current={home && language === locale ? 'page' : undefined}>{languageNames[language]}{home && language === locale && <span aria-hidden="true">✓</span>}</a>)}
+ </nav>
+</details>

@@ -41,24 +41,48 @@ const schema = [
  <meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/>
  <meta property="og:image" content={new URL('/social-card.jpg', origin).href}/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content={`Milksy — ${copy.eyebrow}`}/>
  <meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content={title}/><meta name="twitter:description" content={description}/><meta name="twitter:image" content={new URL('/social-card.jpg', origin).href}/><meta name="twitter:image:alt" content={`Milksy — ${copy.eyebrow}`}/>
- <meta name="apple-itunes-app" content="app-id=6810681675"/><meta name="theme-color" content="#f2f7ff"/>
+ <meta name="apple-itunes-app" content="app-id=6810681675"/><meta name="theme-color" content="#fbf9f3"/>
  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png"/><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
  <link rel="alternate" type="application/rss+xml" title="Milksy articles" href="/rss.xml"/>
  <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
 </head>
-<body>
+<body class:list={[{ 'is-home': home }]}>
  <a class="skip-link" href="#main">{copy.skip}</a>
- <header class="site-header wrap">
-  <a class="brand" href={homePath(locale)} aria-label={copy.home}><img src="/app-icon-small.webp" width="38" height="38" alt=""/>Milksy</a>
-  <nav aria-label={copy.mainNav}><a href={`${homePath(locale)}#features`}>{copy.features}</a><a href="/baby-tracker-for-couples/" hreflang="en">{copy.forTwo}{locale !== 'en' && <small>{englishNote}</small>}</a><a href="/compare/" hreflang="en">{copy.compare}{locale !== 'en' && <small>{englishNote}</small>}</a><a href="/about/" hreflang="en">{copy.about}{locale !== 'en' && <small>{englishNote}</small>}</a></nav>
-  <StoreLink locale={locale} label={copy.getApp}/>
- </header>
- <LanguageSwitcher locale={locale} home={home}/>
+ <div class="header-shell">
+  <header class="site-header wrap">
+   <a class="brand" href={homePath(locale)} aria-label={copy.home}><img src="/app-icon-small.webp" width="36" height="36" alt=""/><span>Milksy</span></a>
+   <nav aria-label={copy.mainNav}>
+    <a href={`${homePath(locale)}#features`}>{copy.features}</a>
+    <a href="/baby-tracker-for-couples/" hreflang="en">{copy.forTwo}{locale !== 'en' && <small>{englishNote}</small>}</a>
+    <a href="/compare/" hreflang="en">{copy.compare}{locale !== 'en' && <small>{englishNote}</small>}</a>
+    <a href="/about/" hreflang="en">{copy.about}{locale !== 'en' && <small>{englishNote}</small>}</a>
+   </nav>
+   <div class="header-actions">
+    <LanguageSwitcher locale={locale} home={home}/>
+    <StoreLink locale={locale} label={copy.getApp}/>
+   </div>
+  </header>
+ </div>
  <main id="main">
  {breadcrumbs.length > 0 && <nav class="breadcrumb wrap page-breadcrumb" aria-label="Breadcrumb"><ol>{breadcrumbs.map((item, index) => <li>{index < breadcrumbs.length - 1 ? <a href={item.path}>{item.name}</a> : <span aria-current="page">{item.name}</span>}</li>)}</ol></nav>}
  <slot/>
  </main>
- <footer class="site-footer wrap"><div><a class="brand" href={homePath(locale)}><img src="/app-icon-small.webp" width="30" height="30" alt=""/>Milksy</a><p>{copy.tagline}</p></div><nav aria-label={copy.footerNav}><a href="/about/" hreflang="en">{copy.about}{englishNote}</a><a href="/privacy/" hreflang="en">{copy.privacy}{englishNote}</a><a href="/blog/" hreflang="en">{copy.articles}{englishNote}</a><a href="/compare/" hreflang="en">{locale === 'en' ? 'Compare apps' : copy.compare}{englishNote}</a><a href="mailto:davor@davor.se">{copy.contact}</a></nav><p class="legal">© {new Date().getFullYear()} Milksy. {copy.legal}</p></footer>
+ <footer class="site-footer-band">
+  <div class="site-footer wrap">
+   <div class="footer-brand">
+    <a class="brand" href={homePath(locale)}><img src="/app-icon-small.webp" width="32" height="32" alt=""/><span>Milksy</span></a>
+    <p>{copy.tagline}</p>
+   </div>
+   <nav aria-label={copy.footerNav}>
+    <a href="/about/" hreflang="en">{copy.about}{englishNote}</a>
+    <a href="/privacy/" hreflang="en">{copy.privacy}{englishNote}</a>
+    <a href="/blog/" hreflang="en">{copy.articles}{englishNote}</a>
+    <a href="/compare/" hreflang="en">{locale === 'en' ? 'Compare apps' : copy.compare}{englishNote}</a>
+    <a href="mailto:davor@davor.se">{copy.contact}</a>
+   </nav>
+   <p class="legal">© {new Date().getFullYear()} Milksy. {copy.legal}</p>
+  </div>
+ </footer>
  <script>
   import '../scripts/analytics';
   import '../scripts/motion';

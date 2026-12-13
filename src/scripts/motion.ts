@@ -1,6 +1,7 @@
-// Scroll motion for the marketing pages: parallax, a light sweep across the phone screens, reveals,
-// and one scroll-scrubbed frame sequence. Everything here is decoration on top of static HTML:
-// without JavaScript, or with Reduce Motion, the page is the plain static page.
+// Interactive hero stage + scroll motion for Milksy marketing pages:
+// parallax, specular light sweep across phone glass, below-the-fold reveals,
+// and the scroll-scrubbed real blue MenuFlood frame sequence.
+// Everything degrades cleanly to static HTML without JavaScript or with Reduce Motion.
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
@@ -10,12 +11,90 @@ type Sequence = {
  frames: (HTMLImageElement | undefined)[]; count: number; current: number; target: number; drawn: number; ready: boolean;
 };
 
-function start() {
+function initUI() {
+ // Close native language switcher when clicking outside or pressing Escape.
+ const switcher = document.querySelector<HTMLDetailsElement>('.language-switcher');
+ if (switcher) {
+  document.addEventListener('click', event => {
+   if (switcher.open && !switcher.contains(event.target as Node)) switcher.open = false;
+  });
+  document.addEventListener('keydown', event => {
+   if (event.key === 'Escape' && switcher.open) switcher.open = false;
+  });
+ }
+
+ // Interactive 5-phone hero stage (desktop spotlight + mobile snap carousel).
+ const stage = document.querySelector<HTMLElement>('[data-stage]');
+ if (!stage) return;
+ const track = stage.querySelector<HTMLElement>('[data-stage-track]');
+ const slots = [...stage.querySelectorAll<HTMLElement>('[data-stage-item]')];
+ const buttons = [...stage.querySelectorAll<HTMLButtonElement>('[data-stage-btn]')];
+ if (!track || !slots.length) return;
+
+ const isCarousel = () => track.scrollWidth > track.clientWidth + 24;
+
+ const setActive = (index: number, scrollIntoView: boolean, instant = false) => {
+  slots.forEach((slot, i) => slot.classList.toggle('is-active', i === index));
+  buttons.forEach((button, i) => {
+   const active = i === index;
+   button.classList.toggle('is-active', active);
+   button.setAttribute('aria-selected', active ? 'true' : 'false');
+  });
+  if (scrollIntoView && isCarousel()) {
+   const slot = slots[index];
+   if (!slot) return;
+   const left = slot.offsetLeft - (track.clientWidth - slot.offsetWidth) / 2;
+   track.scrollTo({ left: Math.max(0, left), behavior: instant || reduceMotion.matches ? 'auto' : 'smooth' });
+  }
+ };
+
+ buttons.forEach(button => {
+  button.addEventListener('click', () => {
+   const index = Number(button.dataset.stageBtn);
+   if (!Number.isNaN(index)) setActive(index, true);
+  });
+ });
+
+ slots.forEach((slot, index) => {
+  slot.addEventListener('click', () => setActive(index, true));
+ });
+
+ // Center the Now screen on mobile initial load so the hero opens on Now + MenuFlood.
+ const centerInitial = () => {
+  if (isCarousel()) setActive(2, true, true);
+ };
+ centerInitial();
+ window.addEventListener('resize', () => {
+  if (!isCarousel()) return;
+  const activeIndex = slots.findIndex(slot => slot.classList.contains('is-active'));
+  if (activeIndex >= 0) setActive(activeIndex, true, true);
+ }, { passive: true });
+
+ // Sync pill indicator as a mobile user swipes horizontally through the carousel.
+ let scrollTimer = 0;
+ track.addEventListener('scroll', () => {
+  if (!isCarousel()) return;
+  window.clearTimeout(scrollTimer);
+  scrollTimer = window.setTimeout(() => {
+   const center = track.scrollLeft + track.clientWidth / 2;
+   let best = 0;
+   let bestDist = Infinity;
+   slots.forEach((slot, index) => {
+    const slotCenter = slot.offsetLeft + slot.offsetWidth / 2;
+    const dist = Math.abs(slotCenter - center);
+    if (dist < bestDist) { bestDist = dist; best = index; }
+   });
+   setActive(best, false);
+  }, 70);
+ }, { passive: true });
+}
+
+function startMotion() {
  const root = document.documentElement;
  root.classList.add('motion-on');
 
- // Elements whose position in the viewport drives --p (0 entering at the bottom, 1 leaving at the top).
- const tracked = [...document.querySelectorAll<HTMLElement>('.phone-row .device, .panel, .landing-hero .app-screen, .comparison-visual .app-screen')];
+ // Elements whose position in the viewport drives --p (0 entering at bottom, 1 leaving at top).
+ const tracked = [...document.querySelectorAll<HTMLElement>('.phone-row .device, .moment-stage, .watch-panel, .landing-hero .app-screen, .comparison-visual .app-screen')];
  const visible = new Set<HTMLElement>();
  const sequences: Sequence[] = [];
  let scheduled = false;
@@ -31,7 +110,7 @@ function start() {
   for (const sequence of sequences) {
    if (!sequence.ready) continue;
    const top = sequence.host.getBoundingClientRect().top;
-   // Starts when the phone's top edge is 62% down the viewport and ends at 20%, so the whole phone is on screen for it.
+   // Starts when the phone's top edge is 62% down the viewport and ends at 20%.
    sequence.target = clamp((viewport * 0.62 - top) / (viewport * 0.42)) * (sequence.count - 1);
    sequence.current += (sequence.target - sequence.current) * 0.2;
    if (Math.abs(sequence.target - sequence.current) < 0.02) sequence.current = sequence.target; else moving = true;
@@ -43,10 +122,10 @@ function start() {
 
  const draw = (sequence: Sequence) => {
   const wanted = Math.round(sequence.current);
-  // Fall back to the nearest frame that has arrived.
   let index = -1;
   for (let offset = 0; index < 0 && offset < sequence.count; offset++) {
-   if (sequence.frames[wanted - offset]) index = wanted - offset; else if (sequence.frames[wanted + offset]) index = wanted + offset;
+   if (sequence.frames[wanted - offset]) index = wanted - offset;
+   else if (sequence.frames[wanted + offset]) index = wanted + offset;
   }
   const frame = sequence.frames[index];
   if (!frame || index === sequence.drawn) return;
@@ -56,34 +135,35 @@ function start() {
 
  const watcher = new IntersectionObserver(entries => {
   for (const entry of entries) {
-   if (entry.isIntersecting) visible.add(entry.target as HTMLElement); else visible.delete(entry.target as HTMLElement);
+   if (entry.isIntersecting) visible.add(entry.target as HTMLElement);
+   else visible.delete(entry.target as HTMLElement);
   }
   schedule();
- }, { rootMargin: '10% 0px' });
+ }, { rootMargin: '12% 0px' });
  tracked.forEach(element => watcher.observe(element));
  window.addEventListener('scroll', schedule, { passive: true });
  window.addEventListener('resize', schedule, { passive: true });
 
- // Reveal: only elements that start below the fold are hidden, so nothing visible on arrival ever flashes.
+ // Below-the-fold scroll reveals (elements already above the fold never flash hidden).
  const reveal = new IntersectionObserver(entries => {
   for (const entry of entries) {
    if (!entry.isIntersecting) continue;
    entry.target.classList.add('in');
    reveal.unobserve(entry.target);
   }
- }, { threshold: 0.12 });
+ }, { threshold: 0.1 });
  const fold = window.innerHeight * 0.92;
- document.querySelectorAll<HTMLElement>('.showcase-copy, .letter, .plain-card, .values > div, .faq-section, .home-closing, .article-body > section').forEach(element => {
+ document.querySelectorAll<HTMLElement>('.blurb-card, .letter-sheet, .moment-card, .midnight-inner, .showcase-copy, .plain-card, .value-card, .faq-section, .home-closing, .article-body > section').forEach(element => {
   if (element.getBoundingClientRect().top < fold) return;
-  if (element.classList.contains('plain-card')) {
+  if (element.classList.contains('plain-card') || element.classList.contains('blurb-card')) {
    const column = [...element.parentElement!.children].indexOf(element) % 3;
-   element.style.transitionDelay = `${column * 90}ms`;
+   element.style.transitionDelay = `${column * 70}ms`;
   }
   element.classList.add('reveal');
   reveal.observe(element);
  });
 
- // Frame sequences: real captures of the app, drawn to a canvas over the static screenshot and scrubbed by scroll.
+ // Real captured MenuFlood frame sequence, scrubbed by scroll.
  if (!saveData) {
   document.querySelectorAll<HTMLElement>('[data-seq]').forEach(host => {
    const picture = host.querySelector('picture');
@@ -106,7 +186,6 @@ function start() {
      image.onerror = () => resolve();
      image.src = `${base}${String(index).padStart(2, '0')}.webp`;
     });
-    // The first frame decides the canvas size and lets it appear; the rest load alongside.
     load(0).then(() => {
      const first = sequence.frames[0];
      if (!first) return;
@@ -125,4 +204,5 @@ function start() {
  schedule();
 }
 
-if (!reduceMotion.matches) start();
+initUI();
+if (!reduceMotion.matches) startMotion();
